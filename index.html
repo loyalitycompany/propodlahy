@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lokality výstavby v okruhu 60 km od Popradu</title>
+<meta name="description" content="Zoznam lokalít v okruhu 60 km od Popradu, kde sa stavia — fázy výstavby, projekty a zdroje prieskumu.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Lokality — kde sa stavia v okruhu 60 km od Popradu">
+<meta property="og:type" content="website">
+<style>
+  /* --- reset --- */
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body,h1,h2,h3,p,dl,dd,ol,ul,figure{margin:0;}
+  ul,ol{padding:0;}
+  img,svg{max-width:100%; display:block;}
+  input,button,textarea,select{font:inherit; color:inherit;}
+  /* --- theme toggle --- */
+  .theme-btn{
+    position:fixed; top:14px; right:14px; z-index:50;
+    font-family:var(--mono); font-size:11px; letter-spacing:.09em; text-transform:uppercase;
+    padding:6px 11px; cursor:pointer;
+    background:var(--surface); color:var(--ink-2); border:1px solid var(--line-2);
+  }
+  .theme-btn:hover{border-color:var(--accent); color:var(--accent);}
+  @media print{
+    .theme-btn,.controls,nav.rail{display:none !important;}
+    .cols{grid-template-columns:1fr !important;}
+    body{background:#fff; color:#000;}
+    .item,.zone{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<button class="theme-btn" id="themeBtn" type="button" aria-label="Prepnut svetly a tmavy rezim">Tma</button>
+<style>
+  :root{
+    --bg:#F6F6F2; --surface:#FFFFFF; --surface-2:#EFEFE9;
+    --ink:#191D1A; --ink-2:#59615A; --ink-3:#868E86;
+    --line:#DCDDD5; --line-2:#C7C9BF;
+    --accent:#8A4B1E; --accent-2:#B77A32; --cold:#2C5A5F;
+    --now:#9C4116; --soon:#2C5A5F; --later:#7A7F76;
+    --shadow:0 1px 0 rgba(25,29,26,.04);
+    --serif: ui-serif,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans: ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono: ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#131714; --surface:#1B201C; --surface-2:#232823;
+      --ink:#E9EAE4; --ink-2:#9BA39C; --ink-3:#7A827B;
+      --line:#2B322D; --line-2:#3A423B;
+      --accent:#D8913F; --accent-2:#E0AA63; --cold:#6FA9AC;
+      --now:#DB8A4A; --soon:#6FA9AC; --later:#868D86; --shadow:none;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#131714; --surface:#1B201C; --surface-2:#232823;
+    --ink:#E9EAE4; --ink-2:#9BA39C; --ink-3:#7A827B;
+    --line:#2B322D; --line-2:#3A423B;
+    --accent:#D8913F; --accent-2:#E0AA63; --cold:#6FA9AC;
+    --now:#DB8A4A; --soon:#6FA9AC; --later:#868D86; --shadow:none;
+  }
+  :root[data-theme="light"]{
+    --bg:#F6F6F2; --surface:#FFFFFF; --surface-2:#EFEFE9;
+    --ink:#191D1A; --ink-2:#59615A; --ink-3:#868E86;
+    --line:#DCDDD5; --line-2:#C7C9BF;
+    --accent:#8A4B1E; --accent-2:#B77A32; --cold:#2C5A5F;
+    --now:#9C4116; --soon:#2C5A5F; --later:#7A7F76;
+    --shadow:0 1px 0 rgba(25,29,26,.04);
+  }
+
+  *{box-sizing:border-box;}
+  body{background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px 96px;}
+
+  .mast{border-bottom:1px solid var(--line); padding:44px 0 26px; margin-bottom:34px; display:flex; flex-direction:column; gap:18px;}
+  .eyebrow{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); display:flex; flex-wrap:wrap; gap:6px 14px;}
+  h1{font-family:var(--serif); font-weight:600; letter-spacing:-.015em; font-size:clamp(30px,4.6vw,50px); line-height:1.08; text-wrap:balance; max-width:20ch; margin:0;}
+  h1 em{font-style:italic; color:var(--accent);}
+  .lede{max-width:64ch; color:var(--ink-2); font-size:17px; margin:0;}
+  .stats{display:flex; flex-wrap:wrap; border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow);}
+  .stat{flex:1 1 150px; padding:16px 20px; border-right:1px solid var(--line);}
+  .stat:last-child{border-right:0;}
+  .stat b{display:block; font-family:var(--serif); font-size:27px; line-height:1.1; font-variant-numeric:tabular-nums; letter-spacing:-.01em;}
+  .stat span{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3);}
+
+  .cols{display:grid; grid-template-columns:186px 1fr; gap:48px; align-items:start;}
+  nav.rail{position:sticky; top:24px; display:flex; flex-direction:column; gap:2px;}
+  nav.rail a{font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); text-decoration:none; padding:5px 0 5px 12px; border-left:2px solid var(--line); transition:color .15s,border-color .15s;}
+  nav.rail a:hover,nav.rail a:focus-visible{color:var(--accent); border-left-color:var(--accent);}
+  nav.rail .grp{font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--line-2); padding:14px 0 4px 12px;}
+
+  section{margin-bottom:56px; scroll-margin-top:20px;}
+  h2{font-family:var(--serif); font-weight:600; font-size:26px; letter-spacing:-.01em; margin:0 0 6px; display:flex; align-items:baseline; gap:12px; text-wrap:balance;}
+  h2 .n{font-family:var(--mono); font-size:12px; color:var(--accent); letter-spacing:.08em; flex:none;}
+  .sub{color:var(--ink-2); max-width:66ch; margin:0 0 22px; font-size:15px;}
+  h3{font-family:var(--mono); font-size:11.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3); margin:32px 0 12px; font-weight:600; display:flex; align-items:center; gap:10px;}
+  h3::after{content:""; flex:1; height:1px; background:var(--line);}
+  p{margin:0 0 14px; max-width:68ch;}
+  a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:2px;}
+  ul.plain{margin:0 0 14px; padding-left:18px; max-width:70ch; color:var(--ink-2); font-size:14.5px;}
+  ul.plain li{margin-bottom:7px;}
+  ul.plain b,ul.plain strong{color:var(--ink);}
+
+  /* chips */
+  .chip{font-family:var(--mono); font-size:10px; letter-spacing:.09em; text-transform:uppercase; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; padding:2px 7px; border:1px solid var(--line-2); color:var(--ink-2); background:var(--surface-2);}
+  .chip.m0{color:var(--now); border-color:var(--now);}
+  .chip.m1{color:var(--soon); border-color:var(--soon);}
+  .chip.m3{color:var(--later);}
+  .chip.ph{background:transparent;}
+
+  /* controls */
+  .controls{position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 0 14px; border-bottom:1px solid var(--line); margin-bottom:6px;}
+  .row-c{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px;}
+  .row-c .lbl{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); margin-right:2px; min-width:74px;}
+  button.f{font:inherit; font-family:var(--mono); font-size:11px; letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; background:transparent; color:var(--ink-2); border:1px solid var(--line-2); cursor:pointer; transition:.15s;}
+  button.f:hover{border-color:var(--accent); color:var(--accent);}
+  button.f[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  input[type="search"]{font:inherit; font-size:14px; padding:7px 11px; width:100%; max-width:340px; background:var(--surface); color:var(--ink); border:1px solid var(--line-2);}
+  input[type="search"]::placeholder{color:var(--ink-3);}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .count{font-family:var(--mono); font-size:11px; color:var(--ink-3); letter-spacing:.06em;}
+
+  /* list */
+  .zone{margin-top:30px;}
+  .zone-h{font-family:var(--serif); font-size:20px; font-weight:600; padding-bottom:7px; border-bottom:2px solid var(--ink); margin-bottom:2px; display:flex; justify-content:space-between; align-items:baseline; gap:12px;}
+  .zone-h span{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); font-weight:400;}
+  .zone.hide,.item.hide{display:none;}
+  .item{display:grid; grid-template-columns:1fr auto; gap:4px 16px; padding:11px 0 12px; border-bottom:1px solid var(--line); align-items:start;}
+  .item .l1{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 9px;}
+  .item .loc{font-weight:600; font-size:15.5px;}
+  .item .obec{font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent);}
+  .item .km{font-family:var(--mono); font-size:11px; color:var(--ink-3); font-variant-numeric:tabular-nums;}
+  .item .note{grid-column:1/2; font-size:13.5px; color:var(--ink-2); line-height:1.5; max-width:74ch;}
+  .item .note b{color:var(--ink); font-weight:600;}
+  .item .tags{grid-row:1/3; grid-column:2/3; display:flex; flex-direction:column; align-items:flex-end; gap:4px;}
+
+  .legend{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); border:1px solid var(--line); background:var(--surface); margin-bottom:6px;}
+  .legend div{padding:13px 16px; border-right:1px solid var(--line); font-size:13px; color:var(--ink-2);}
+  .legend div:last-child{border-right:0;}
+  .legend .chip{margin-bottom:6px;}
+
+  pre{font-family:var(--mono); font-size:12.5px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--line); padding:12px 14px; overflow-x:auto; margin:0 0 14px; line-height:1.6;}
+  .box{background:var(--surface); border:1px solid var(--line); padding:18px 20px; margin:0 0 16px; box-shadow:var(--shadow);}
+  .box .k{font-family:var(--serif); font-size:18px; font-weight:600; margin-bottom:7px;}
+  .box p:last-child,.box ul:last-child{margin-bottom:0;}
+  .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px;}
+
+  .mail{background:var(--surface); border:1px solid var(--line); padding:20px 22px; font-family:var(--serif); font-size:15.5px; line-height:1.65; max-width:64ch;}
+  .mail .subj{font-family:var(--mono); font-size:12px; color:var(--ink-3); padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid var(--line);}
+  .mail p{margin:0 0 11px; max-width:none;}
+  .mail .var{color:var(--accent); font-style:italic;}
+
+  .sources{columns:2; column-gap:34px; font-size:13.5px;}
+  .sources a{display:block; break-inside:avoid; margin-bottom:5px;}
+  footer{border-top:1px solid var(--line); margin-top:22px; padding-top:18px; font-size:13px; color:var(--ink-3); max-width:70ch;}
+
+  @media (max-width:860px){
+    .cols{grid-template-columns:1fr; gap:0;}
+    nav.rail{position:static; flex-direction:row; flex-wrap:wrap; gap:6px; padding-bottom:22px; margin-bottom:26px; border-bottom:1px solid var(--line);}
+    nav.rail a{border-left:0; border-bottom:2px solid var(--line); padding:3px 0;}
+    nav.rail .grp{display:none;}
+    .sources{columns:1;}
+    .stat{border-right:0; border-bottom:1px solid var(--line);} .stat:last-child{border-bottom:0;}
+    .legend div{border-right:0; border-bottom:1px solid var(--line);} .legend div:last-child{border-bottom:0;}
+    .item{grid-template-columns:1fr;}
+    .item .tags{grid-row:auto; grid-column:1/2; flex-direction:row; align-items:center; justify-content:flex-start; flex-wrap:wrap; margin-top:5px;}
+    .row-c .lbl{min-width:0; width:100%;}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+</style>
+
+<div class="wrap">
+
+  <header class="mast">
+    <div class="eyebrow"><span>ProPodlahy Poprad</span><span>Rádius 60 km</span><span>Stav k 5. 8. 2026</span></div>
+    <h1>Každá lokalita, kde sa pod Tatrami <em>stavia</em></h1>
+    <p class="lede">
+      Zoznam obcí, mestských častí, IBV ulíc a projektov v okruhu 60 km od Popradu —
+      od územnej prípravy cez rozostavané lokality až po hotové projekty a dopredaj.
+    </p>
+    <div class="stats">
+      <div class="stat"><b id="s-total">0</b><span>lokalít v zozname</span></div>
+      <div class="stat"><b>8</b><span>zón / okresov</span></div>
+    </div>
+  </header>
+
+  <div class="cols">
+    <nav class="rail" aria-label="Obsah">
+      <a href="#legenda">Ako čítať</a>
+      <div class="grp">Zoznam</div>
+      <a href="#zoznam">Všetky lokality</a>
+      <div class="grp">Zdroje</div>
+      <a href="#zdroje">Zdroje prieskumu</a>
+    </nav>
+
+    <main>
+
+      <!-- LEGENDA -->
+      <section id="legenda">
+        <h2><span class="n">01</span>Ako čítať zoznam</h2>
+        <p class="sub">
+          Pri každej lokalite je uvedená vzdialenosť od Popradu a aktuálna fáza výstavby.
+        </p>
+
+        <h3>Fáza výstavby</h3>
+        <div class="legend">
+          <div><span class="chip ph">Príprava</span>Územné rozhodnutie, EIA, pozemkové úpravy alebo povoľovanie.</div>
+          <div><span class="chip ph">Siete</span>Budujú sa cesty, chodníky a inžinierske siete.</div>
+          <div><span class="chip ph">Stavia sa</span>Prebieha výstavba domov, bytov alebo apartmánov.</div>
+          <div><span class="chip ph">Býva sa</span>Lokalita je už čiastočne obývaná a ďalej sa dostavuje.</div>
+          <div><span class="chip ph">Predaj</span>Hotové domy, byty, apartmány alebo parcely sú v ponuke.</div>
+        </div>
+      </section>
+
+      <!-- ZOZNAM -->
+      <section id="zoznam">
+        <h2><span class="n">02</span>Všetky lokality</h2>
+        <p class="sub">Hľadaj podľa názvu obce, ulice alebo projektu. Filtre sa kombinujú.</p>
+
+        <div class="controls">
+          <div class="row-c">
+            <input type="search" id="q" placeholder="Hľadať obec, ulicu, projekt…" aria-label="Hľadať v zozname">
+            <span class="count" id="cnt"></span>
+          </div>
+          <div class="row-c">
+            <span class="lbl">Fáza</span>
+            <button class="f" data-k="f" data-v="all" aria-pressed="true">Všetko</button>
+            <button class="f" data-k="f" data-v="Príprava" aria-pressed="false">Príprava</button>
+            <button class="f" data-k="f" data-v="Siete" aria-pressed="false">Siete</button>
+            <button class="f" data-k="f" data-v="Stavia sa" aria-pressed="false">Stavia sa</button>
+            <button class="f" data-k="f" data-v="Býva sa" aria-pressed="false">Býva sa</button>
+            <button class="f" data-k="f" data-v="Predaj" aria-pressed="false">Predaj</button>
+          </div>
+        </div>
+
+        <div id="list"></div>
+      </section>
+<!-- ZDROJE -->
+      <section id="zdroje">
+        <h2><span class="n">03</span>Zdroje prieskumu</h2>
+        <div class="sources">
+          <a href="https://www.nehnutelnosti.sk/vysledky/developerske-projekty/okres-poprad">Nehnuteľnosti.sk — developerské projekty okres Poprad</a>
+          <a href="https://www.zoznamrealit.sk/developerske-projekty/poprad">Zoznam realít — developerské projekty Poprad</a>
+          <a href="https://www.yimba.sk/clanky/velky-rozvoj-pod-tatrami-poprad-sa-obracia-k-nabreziu-ziskava-sukromne-projekty-aj-verejne-priestory">YIM.BA — Veľký rozvoj pod Tatrami</a>
+          <a href="https://www.finsider.sk/reality/apartmany-vo-vysokych-tatrach/">Finsider — Pod Tatrami vyrastú stovky apartmánov</a>
+          <a href="https://www.asb.sk/development/v-centre-popradu-rastie-alfa-city-residence">ASB.sk — Alfa City Residence</a>
+          <a href="https://www.asb.sk/development/vysoke-tatry-smery-avizie">ASB.sk — Vysoké Tatry, smery a vízie</a>
+          <a href="https://www.asb.sk/development/liptovsky-mikulas-planuje-desiatky-najomnych-bytov-statna-agentura-predstavi-zamer-investicnym-partnerom">ASB.sk — Liptovský Mikuláš, nájomné byty</a>
+          <a href="https://www.novenabrezie.sk/o-projekte/">Nové Nábrežie</a>
+          <a href="https://www.novahviezdoslavova.sk/">Nová Hviezdoslavova</a>
+          <a href="https://www.panorama-residence.com/">Panorama Residence</a>
+          <a href="https://alfacityresidence.sk/o-projekte/">ALFA City Residence</a>
+          <a href="https://www.kukucinovapoprad.sk/">Kukučínova Poprad</a>
+          <a href="https://juzankapoprad.sk/">Južanka Poprad</a>
+          <a href="https://standard.sk/686112/projekt-juzanka-poprad-sa-zmeni-investor-postavi-viac-bytov">Standard.sk — zmena projektu Južanka</a>
+          <a href="https://domire.pravda.sk/nehnutelnost/2862672/dobra-sprava-ibv-slnecna-mlynica-ma-vydane-stavebne-povolenia">DOMIRE — IBV Slnečná Mlynica</a>
+          <a href="https://www.ibvkamence.sk/">IBV Kamence — Spišská Teplica</a>
+          <a href="https://ibv.bijacovce.sk/">IBV Bijacovce SEVER</a>
+          <a href="https://www.betpres.sk/referencia/ibv-poprad/">Betpres — IBV Veľká Poprad, radová zástavba</a>
+          <a href="https://www.podtatransky-kurier.sk/spravodajstvo/poprad-pripravuje-lokality-na-ibv">Podtatranský kuriér — Poprad pripravuje lokality na IBV</a>
+          <a href="https://www.archeus.sk/nehnutelnost/10539-JJPO0011KK/exkluzivne-stavebne-pozemky-velka-lomnica-ii-etapa/">Archeus — pozemky Veľká Lomnica</a>
+          <a href="https://abc-byvanie.sk/byvanie/reality-nove-projekty-novostavby/spisska-nova-ves-sa-rozrasta-v-meste-vznika-nova-stvrt-iglovia/">ABC-Bývanie — nová štvrť Iglovia</a>
+          <a href="https://www.bytyzeleneudolie.sk/">Zelené Údolie SNV</a>
+          <a href="https://www.bytyfabiniho.sk/">Byty Fabiniho</a>
+          <a href="https://bytykezmarok.sk/">Byty Kežmarok</a>
+          <a href="https://www.nadkovancom.sk/">Nad Kovancom, Stará Ľubovňa</a>
+          <a href="https://www.svit.sk/e_download.php?file=data/uredni_deska/obsah1409_1.pdf&amp;original=VSD_Living+Park+III_SP.pdf">Mesto Svit — Living Park Svit III</a>
+          <a href="https://www.kezmarok.sk/aktuality/2026/prehlad-planovanych-investicnych-aktivit-v-roku-2026/">Kežmarok — investičné aktivity 2026</a>
+          <a href="https://www.enviroportal.sk/eia/dokument/264081">Enviroportál — IBV Stošice Liptovský Mikuláš</a>
+          <a href="https://fiss.sk/">FISS — rodinné domy na kľúč</a>
+          <a href="https://www.arprog.sk/is-referencie.html">ARPROG Poprad</a>
+          <a href="https://www.propodlahy.sk/">ProPodlahy — web klienta</a>
+        </div>
+
+        <footer>
+          Zostavené 5. 8. 2026 z verejne dostupných zdrojov: realitné portály, odborné médiá, weby projektov
+          a úradné tabule obcí. Vzdialenosti sú orientačné po ceste z centra Popradu. Zaradenie do fázy
+          a odhad „kedy tam bude terasa“ je naše hodnotenie predajnej príležitosti, nie oficiálny stav konania —
+          pri projektoch v povoľovaní sa termíny bežne posúvajú. Pred oslovením overiť aktuálny stav.
+        </footer>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script>
+(function(){
+  var Z = [
+    { z:"Poprad — mesto a mestské časti", d:"0–5 km", items:[
+      {n:"Nové Nábrežie", o:"Poprad-Západ, areál Dukla", km:2, f:"Stavia sa"},
+      {n:"Nová Hviezdoslavova", o:"Poprad, Hviezdoslavova", km:0, f:"Stavia sa"},
+      {n:"Panorama Residence", o:"Poprad, pri OC MAX", km:1, f:"Predaj"},
+      {n:"Luna Residence", o:"Poprad-Matejovce", km:4, f:"Predaj"},
+      {n:"Kukučínova", o:"Poprad, Kukučínova", km:1, f:"Predaj"},
+      {n:"Bytový dom Matejovce", o:"Poprad-Matejovce", km:4, f:"Stavia sa"},
+      {n:"Egidius Residence", o:"Poprad", km:1, f:"Predaj"},
+      {n:"IBV Veľká — radová zástavba", o:"Poprad-Veľká", km:3, f:"Býva sa"},
+      {n:"ALFA City Residence", o:"Poprad, Joliota Curie", km:0, f:"Stavia sa"},
+      {n:"CORRIB", o:"Poprad, Levočská", km:1, f:"Príprava"},
+      {n:"Južanka", o:"Poprad, Nový Juh — Rastislavova", km:1, f:"Príprava"},
+      {n:"Rozostavaný bytový dom", o:"Poprad-Matejovce", km:4, f:"Predaj"},
+      {n:"Rezidenčný komplex M", o:"Poprad, juhovýchod", km:2, f:"Príprava"},
+      {n:"IBV Lidická", o:"Poprad-Matejovce", km:4, f:"Príprava"},
+      {n:"JPU Turnička", o:"Poprad-Veľká", km:3, f:"Príprava"},
+      {n:"JPU Juh 3", o:"Poprad, pri sídlisku Juh 3", km:2, f:"Príprava"},
+      {n:"Investičné pozemky Matejovce", o:"Poprad-Matejovce", km:4, f:"Príprava"},
+      {n:"Pozemok občianskej vybavenosti", o:"Poprad-Spišská Sobota", km:2, f:"Príprava"}
+    ]},
+
+    { z:"Obce do 15 km — Podtatranská kotlina", d:"6–15 km", items:[
+      {n:"IBV Kamence", o:"Spišská Teplica", km:8, f:"Stavia sa"},
+      {n:"IBV Slnečná stráň", o:"Hôrka", km:12, f:"Stavia sa"},
+      {n:"Apartmány Veľký Slavkov", o:"Veľký Slavkov", km:6, f:"Stavia sa"},
+      {n:"Pozemky medzi novými domami", o:"Batizovce", km:12, f:"Býva sa"},
+      {n:"DOMYTATRY Štôla", o:"Štôla", km:15, f:"Predaj"},
+      {n:"Living Park Svit III", o:"Svit, P. Jilemnického", km:8, f:"Príprava"},
+      {n:"Stavebné pozemky", o:"Gánovce", km:6, f:"Predaj"},
+      {n:"IBV Slnečná Mlynica", o:"Mlynica", km:8, f:"Siete"},
+      {n:"IBV Medzi Vodami", o:"Mlynica", km:8, f:"Predaj"},
+      {n:"Developerský projekt 6 RD", o:"Mlynica", km:8, f:"Príprava"},
+      {n:"Nová kanalizácia — predpolie výstavby", o:"Švábovce, Hôrka, Sp. Štvrtok, Gánovce, Vlková", km:12, f:"Príprava"},
+      {n:"Investičný pozemok", o:"Vydrník", km:20, f:"Príprava"},
+      {n:"Stavebné pozemky", o:"Hranovnica", km:15, f:"Predaj"}
+    ]},
+
+    { z:"Tatry — rezorty a apartmány", d:"8–30 km", items:[
+      {n:"Pozemky pri golfe, I. a II. etapa", o:"Veľká Lomnica", km:12, f:"Stavia sa"},
+      {n:"Gerlach Rezort", o:"Gerlachov", km:14, f:"Stavia sa"},
+      {n:"GolfChalet", o:"Veľká Lomnica", km:12, f:"Predaj"},
+      {n:"tatryPARK RESIDENCE", o:"Štrba", km:22, f:"Predaj"},
+      {n:"STOLY RESIDENCE", o:"Vysoké Tatry", km:18, f:"Predaj"},
+      {n:"PRIMAVERA / Vesna Resort", o:"Vysoké Tatry", km:20, f:"Predaj"},
+      {n:"Kamenný Potok", o:"Veľká Lomnica", km:12, f:"Príprava"},
+      {n:"Lomnické Jazerá", o:"Veľká Lomnica", km:12, f:"Príprava"},
+      {n:"Silvestris", o:"Nová Lesná", km:8, f:"Stavia sa"},
+      {n:"Majunke Apartments", o:"Tatranská Lesná", km:15, f:"Príprava"},
+      {n:"Grand Residences", o:"Štrbské Pleso", km:30, f:"Príprava"},
+      {n:"All Seasons House", o:"Štrbské Pleso", km:30, f:"Príprava"},
+      {n:"Helios", o:"Štrbské Pleso", km:30, f:"Príprava"},
+      {n:"REVIVA", o:"Nový Smokovec", km:15, f:"Stavia sa"},
+      {n:"Design House", o:"Starý Smokovec", km:14, f:"Stavia sa"},
+      {n:"Silver Resort", o:"Tatranská Lomnica", km:17, f:"Stavia sa"},
+      {n:"Bytový dom Tatranská Štrba", o:"Tatranská Štrba", km:25, f:"Príprava"},
+      {n:"Zóna Eurocamp", o:"Tatranská Lomnica", km:17, f:"Príprava"},
+      {n:"Parkovacie domy", o:"Tatranská Lomnica, Starý Smokovec", km:16, f:"Príprava"}
+    ]},
+
+    { z:"Okres Kežmarok", d:"13–30 km", items:[
+      {n:"Byty Kežmarok", o:"Kežmarok — centrum", km:15, f:"Predaj"},
+      {n:"Nová rezidenčná štvrť", o:"Malý Slavkov", km:13, f:"Predaj"},
+      {n:"Novostavba rodinného domu", o:"Vlková", km:18, f:"Predaj"},
+      {n:"Stavebné pozemky", o:"Ľubica", km:18, f:"Predaj"},
+      {n:"Stavebné pozemky", o:"Vrbov", km:20, f:"Predaj"},
+      {n:"Stavebné pozemky", o:"Vojňany", km:25, f:"Predaj"},
+      {n:"Individuálna výstavba — plošná zóna", o:"Lendak, Toporec, Rakúsy, Mlynčeky, Huncovce", km:22, f:"Býva sa"},
+      {n:"IBV Nový Dvor", o:"Vlková", km:18, f:"Siete"},
+      {n:"IBV Havira", o:"Spišská Belá", km:22, f:"Príprava"}
+    ]},
+
+    { z:"Spiš — Levoča a okolie", d:"18–40 km", items:[
+      {n:"Vila Levoča", o:"Levoča", km:26, f:"Stavia sa"},
+      {n:"IBV Pri strelnici I a II", o:"Levoča", km:26, f:"Stavia sa"},
+      {n:"Stavebné pozemky", o:"Spišský Štvrtok", km:18, f:"Predaj"},
+      {n:"Stavebné pozemky", o:"Spišské Podhradie", km:35, f:"Predaj"},
+      {n:"IBV Bijacovce SEVER", o:"Bijacovce", km:40, f:"Siete"},
+      {n:"Investičné pozemky pre IBV", o:"Levoča", km:26, f:"Predaj"},
+      {n:"IBV Pod hradom", o:"okres Levoča", km:28, f:"Príprava"},
+      {n:"Rozvojová plocha", o:"Spišský Hrhov / Klčov", km:28, f:"Príprava"}
+    ]},
+
+    { z:"Spiš — Spišská Nová Ves a okolie", d:"28–45 km", items:[
+      {n:"Zelené Údolie", o:"Spišská Nová Ves, Harichovská cesta", km:28, f:"Stavia sa"},
+      {n:"Ferčekovce — Malé Pole", o:"Spišská Nová Ves", km:28, f:"Býva sa"},
+      {n:"Byty Fabiniho", o:"Spišská Nová Ves", km:28, f:"Býva sa"},
+      {n:"Iglovia — nová štvrť", o:"Spišská Nová Ves, pri Hornáde", km:28, f:"Stavia sa"},
+      {n:"Stavebné pozemky", o:"Markušovce", km:33, f:"Predaj"},
+      {n:"Stavebné pozemky", o:"Harichovce", km:30, f:"Predaj"},
+      {n:"Novoveská Huta", o:"Spišská Nová Ves", km:33, f:"Predaj"},
+      {n:"Individuálna výstavba — plošná zóna", o:"Spišské Vlachy, Krompachy", km:42, f:"Býva sa"},
+      {n:"Komasácia pozemkov", o:"Smižany", km:30, f:"Príprava"}
+    ]},
+
+    { z:"Okres Stará Ľubovňa", d:"38–55 km", items:[
+      {n:"NAD KOVANCOM", o:"Stará Ľubovňa, štvrť Západ", km:50, f:"Stavia sa"},
+      {n:"IBV Krížava a investičné pozemky", o:"Podolínec", km:38, f:"Predaj"},
+      {n:"Stavebné pozemky", o:"Hniezdne", km:45, f:"Predaj"},
+      {n:"Stavebné pozemky", o:"Kamienka", km:55, f:"Predaj"},
+      {n:"Individuálna výstavba — plošná zóna", o:"Nová Ľubovňa", km:47, f:"Býva sa"}
+    ]},
+
+    { z:"Liptov", d:"28–55 km", items:[
+      {n:"LMCity", o:"Liptovský Mikuláš, Stošice", km:45, f:"Stavia sa"},
+      {n:"Štúrova", o:"Liptovský Mikuláš, Štúrova", km:45, f:"Predaj"},
+      {n:"Byty Ľubeľa", o:"Ľubeľa", km:55, f:"Predaj"},
+      {n:"Bodka House", o:"Liptovský Mikuláš", km:45, f:"Príprava"},
+      {n:"IBV Hybe", o:"Hybe", km:30, f:"Predaj"},
+      {n:"Stavebné pozemky", o:"Liptovský Hrádok", km:35, f:"Predaj"},
+      {n:"IBV Trávniky", o:"Liptovský Mikuláš — okolie", km:45, f:"Predaj"},
+      {n:"Suchý Hrádok", o:"Pribylina", km:42, f:"Predaj"},
+      {n:"Nájomné bývanie Pod stráňami", o:"Liptovský Mikuláš", km:45, f:"Príprava"},
+      {n:"Stavebné pozemky", o:"Východná", km:32, f:"Príprava"}
+    ]}
+  ];
+
+  var host = document.getElementById("list");
+  var total = 0;
+
+  Z.forEach(function(zone){
+    var sec = document.createElement("div");
+    sec.className = "zone";
+    var h = document.createElement("div");
+    h.className = "zone-h";
+    h.innerHTML = zone.z + "<span>" + zone.d + "</span>";
+    sec.appendChild(h);
+
+    zone.items.forEach(function(it){
+      total++;
+      var el = document.createElement("article");
+      el.className = "item";
+      el.setAttribute("data-f", it.f);
+      el.setAttribute("data-s", (it.n + " " + it.o + " " + zone.z).toLowerCase());
+      el.innerHTML =
+        '<div class="l1">' +
+          '<span class="loc">' + it.n + '</span>' +
+          '<span class="obec">' + it.o + '</span>' +
+          '<span class="km">' + it.km + ' km</span>' +
+        '</div>' +
+        '<div class="tags">' +
+          '<span class="chip ph">' + it.f + '</span>' +
+        '</div>';
+      sec.appendChild(el);
+    });
+    host.appendChild(sec);
+  });
+
+  document.getElementById("s-total").textContent = total;
+
+  var state = {f:"all", q:""};
+  var items = Array.prototype.slice.call(document.querySelectorAll(".item"));
+  var zones = Array.prototype.slice.call(document.querySelectorAll(".zone"));
+  var cnt = document.getElementById("cnt");
+
+  function apply(){
+    var shown = 0;
+    items.forEach(function(el){
+      var ok = (state.f === "all" || el.getAttribute("data-f") === state.f)
+            && (state.q === "" || el.getAttribute("data-s").indexOf(state.q) !== -1);
+      el.classList.toggle("hide", !ok);
+      if(ok) shown++;
+    });
+    zones.forEach(function(z){
+      var any = z.querySelectorAll(".item:not(.hide)").length > 0;
+      z.classList.toggle("hide", !any);
+    });
+    cnt.textContent = shown === total ? total + " lokalít" : shown + " z " + total;
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('button.f[data-k="f"]')).forEach(function(b){
+    b.addEventListener("click", function(){
+      state.f = b.getAttribute("data-v");
+      Array.prototype.slice.call(document.querySelectorAll('button.f[data-k="f"]')).forEach(function(o){
+        o.setAttribute("aria-pressed", String(o === b));
+      });
+      apply();
+    });
+  });
+
+  var q = document.getElementById("q");
+  q.addEventListener("input", function(){
+    state.q = q.value.trim().toLowerCase();
+    apply();
+  });
+
+  apply();
+})();
+</script>
+<script>
+(function(){
+  var root = document.documentElement, btn = document.getElementById("themeBtn");
+  var KEY = "propodlahy-terasy-theme";
+  function sysDark(){ return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches; }
+  function label(){
+    var dark = root.getAttribute("data-theme") === "dark" || (!root.hasAttribute("data-theme") && sysDark());
+    btn.textContent = dark ? "Svetlo" : "Tma";
+  }
+  try { var saved = localStorage.getItem(KEY); if(saved) root.setAttribute("data-theme", saved); } catch(e){}
+  label();
+  btn.addEventListener("click", function(){
+    var dark = root.getAttribute("data-theme") === "dark" || (!root.hasAttribute("data-theme") && sysDark());
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(KEY, next); } catch(e){}
+    label();
+  });
+})();
+</script>
+</body>
+</html>
